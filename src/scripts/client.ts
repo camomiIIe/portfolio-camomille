@@ -93,31 +93,58 @@ function init() {
   document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
 
   // ---- Mount Lotties (loaded from /assets/*.json via fetch) ----
+  // Each player is fetched only when it gets near the viewport, and plays
+  // only while it is visible, so a case with many animations stays light.
+  // With prefers-reduced-motion, players show a still frame instead.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function mountLottie(el: HTMLElement) {
+    const src = el.dataset.lottieSrc;
+    if (!src || el.dataset.lottieMounted) return;
+    el.dataset.lottieMounted = 'true';
+    const autoplay = el.dataset.lottieAutoplay !== 'false';
+    fetch(src)
+      .then((res) => res.json())
+      .then((data) => {
+        const animation = window.lottie.loadAnimation({
+          container: el,
+          renderer: 'svg',
+          loop: el.dataset.lottieLoop !== 'false',
+          autoplay: false,
+          animationData: data,
+          rendererSettings: { preserveAspectRatio: 'xMidYMid meet' },
+        });
+        animation.addEventListener('DOMLoaded', () => {
+          if (reduceMotion || !autoplay) {
+            const still = parseFloat(el.dataset.lottieStill ?? '0.6');
+            animation.goToAndStop(Math.floor(animation.totalFrames * still), true);
+            return;
+          }
+          const playObs = new IntersectionObserver((entries) => {
+            entries.forEach((e) => (e.isIntersecting ? animation.play() : animation.pause()));
+          });
+          playObs.observe(el);
+        });
+      })
+      .catch((err) => console.warn('Lottie failed to load:', src, err));
+  }
+
   function mountLotties() {
     if (!window.lottie) {
       setTimeout(mountLotties, 100);
       return;
     }
-    document.querySelectorAll<HTMLElement>('[data-lottie-src]').forEach(async (el) => {
-      const src = el.dataset.lottieSrc;
-      if (!src) return;
-      try {
-        const res = await fetch(src);
-        const data = await res.json();
-        const animation = window.lottie.loadAnimation({
-          container: el,
-          renderer: 'svg',
-          loop: el.dataset.lottieLoop !== 'false',
-          autoplay: el.dataset.lottieAutoplay !== 'false',
-          animationData: data,
+    const loadObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          loadObs.unobserve(e.target);
+          mountLottie(e.target as HTMLElement);
         });
-        if (el.dataset.lottieAutoplay !== 'false') {
-          animation.play();
-        }
-      } catch (err) {
-        console.warn('Lottie failed to load:', src, err);
-      }
-    });
+      },
+      { rootMargin: '300px 0px' }
+    );
+    document.querySelectorAll<HTMLElement>('[data-lottie-src]').forEach((el) => loadObs.observe(el));
   }
   mountLotties();
 }

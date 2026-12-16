@@ -1,0 +1,76 @@
+---
+// Grid of Lottie players with captions. Players mount lazily via
+// src/scripts/client.ts (data-lottie-src) and only play while visible.
+export interface Item {
+  src: string;
+  label: string;
+  alt: string;
+}
+
+export interface Props {
+  items: Item[];
+  size?: 'hero' | 'spot';
+  stage?: boolean;
+}
+
+const { items = [], size = 'spot', stage = false } = Astro.props;
+---
+
+<div class:list={['lottie-grid', `lottie-grid--${size}`, { 'lottie-grid--stage': stage }]}>
+  {items.map((item) => (
+    <figure class="lottie-item">
+      <div class="lottie-player" data-lottie-src={item.src} data-lottie-loop="true" role="img" aria-label={item.alt}></div>
+      <figcaption>{item.label}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+.lottie-grid {
+  display: grid;
+  gap: 20px;
+  margin: 32px 0 48px;
+}
+.lottie-grid--hero { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lottie-grid--spot { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.lottie-grid--stage {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  margin-left: -50vw;
+  padding: 48px max(var(--gutter), calc((100vw - 1040px) / 2));
+  background: var(--surface);
+}
+
+.lottie-item {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+.lottie-player {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+}
+.lottie-grid--hero .lottie-player { padding: 12px; }
+.lottie-grid--spot .lottie-player { padding: 8px; }
+
+.lottie-item figcaption {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .lottie-grid--hero { grid-template-columns: 1fr; max-width: 360px; margin-inline: auto; }
+  .lottie-grid--stage.lottie-grid--hero { max-width: none; }
+  .lottie-grid--spot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>

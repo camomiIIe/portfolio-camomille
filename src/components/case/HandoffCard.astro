@@ -1,0 +1,64 @@
+---
+// Recreation of the "Motion" annotation card from the Product Motion Design
+// guide: the comment designers attached to a screen when handing off motion.
+export interface Row {
+  label: string;
+  value: string;
+}
+
+export interface Props {
+  kind: string;
+  subtitle: string;
+  rows: Row[];
+  note?: string;
+}
+
+const { kind, subtitle, rows = [], note } = Astro.props;
+---
+
+<figure class="handoff">
+  <div class="handoff-card">
+    <p class="handoff-title"><span aria-hidden="true">🎬</span> Motion</p>
+    <p class="handoff-subtitle">{subtitle}</p>
+    <dl>
+      {rows.map((row) => (
+        <div>
+          <dt>{row.label}</dt>
+          <dd>{row.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <figcaption>
+    <strong>{kind}</strong>
+    {note && <span>{note}</span>}
+  </figcaption>
+</figure>
+
+<style>
+.handoff {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.handoff-card {
+  padding: 22px 22px 18px;
+  border-radius: 16px;
+  background: #FFF8D6;
+  border: 1px solid #F1DC7A;
+  box-shadow: 0 12px 32px rgba(36, 28, 73, 0.08);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--navy);
+}
+.handoff-card p { margin: 0; color: var(--navy); }
+.handoff-title { font-weight: 800; margin-bottom: 6px !important; }
+.handoff-subtitle { font-weight: 600; margin-bottom: 14px !important; }
+.handoff-card dl { margin: 0; display: grid; gap: 8px; }
+.handoff-card dl div { display: grid; grid-template-columns: 84px 1fr; gap: 10px; }
+.handoff-card dt { font-weight: 700; }
+.handoff-card dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+.handoff figcaption { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.handoff figcaption strong { display: block; color: var(--navy); }
+</style>
