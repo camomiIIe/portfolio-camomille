@@ -838,32 +838,15 @@ footer {
   border-radius: 22px;
   box-shadow: 0 18px 44px rgba(36, 28, 73, 0.16);
 }
-.case-phones figcaption,
-.case-split figcaption {
+.case-phones figcaption {
   font-size: 14px;
   line-height: 1.55;
   color: var(--muted);
   text-align: center;
 }
-.case-phones figcaption strong,
-.case-split figcaption strong { display: block; color: var(--navy); }
+.case-phones figcaption strong { display: block; color: var(--navy); }
 @media (max-width: 720px) {
   .case-phones { grid-template-columns: 1fr; max-width: 280px; margin-inline: auto; }
-}
-
-/* Two equal columns for paired examples */
-.case-split {
-  max-width: 560px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin: 32px auto 40px;
-  align-items: start;
-}
-.case-split figure { margin: 0; display: grid; gap: 12px; }
-.case-body .case-split img { margin: 0; border-radius: 20px; border: 1px solid var(--border); }
-@media (max-width: 720px) {
-  .case-split { grid-template-columns: 1fr; }
 }
 
 /* Simple two-column definition table */
@@ -933,15 +916,40 @@ footer {
 .case-rules li strong { color: var(--navy); }
 .case-rules li > span { padding-top: 7px; }
 
-.case-handoff {
+/* Quoted pains from the diagnosis session, as soft note cards */
+.case-notes {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 40px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  margin: 32px 0 48px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
-@media (max-width: 720px) {
-  .case-handoff { grid-template-columns: 1fr; }
+.case-notes li {
+  position: relative;
+  padding: 22px 20px 20px 46px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.5;
 }
+.case-notes li::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 26px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FADC4B;
+}
+@media (max-width: 760px) {
+  .case-notes { grid-template-columns: 1fr; }
+}
+
 
 /* ====== Reduced motion ====== */
 @media (prefers-reduced-motion: reduce) {

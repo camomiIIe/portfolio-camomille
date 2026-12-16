@@ -13,7 +13,9 @@ const { slug, title, discipline, year, cover, coverAlt, coverClass } = project;
 <a href={`/work/${slug}`} class="project reveal">
   <div class="project-cover">
     <span class="project-num">{number}</span>
-    {cover ? (
+    {cover?.endsWith('.json') ? (
+      <div class="cover-art cover-lottie" data-lottie-src={cover} data-lottie-loop="true" role="img" aria-label={coverAlt ?? title}></div>
+    ) : cover ? (
       <img class="cover-art" src={cover} alt={coverAlt ?? title} />
     ) : (
       <div class={`cover-art ${coverClass ?? 'cover-placeholder'}`}>

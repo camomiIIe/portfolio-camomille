@@ -4,10 +4,10 @@ role: "Visual Designer · Motion Design"
 company: "Will Bank"
 year: 2022
 discipline: "Motion Design"
-summary: "Co-creating an illustration language rooted in Brazilian identity, then setting it in motion: the principles, animation types, loading rules and Lottie handoff that took Will Bank's new style into the product."
+summary: "Co-creating an illustration language rooted in Brazilian identity, then setting it in motion: the principles, animation types and loading rules that took Will Bank's new style into the product."
 coverClass: "cover-will-bank"
-cover: "/assets/ilustra_will.gif"
-coverAlt: "Two illustrated Will Bank characters sitting and checking their phones, with the brand's signature circle as backdrop"
+cover: "/assets/will-bank/motion/hero/referral.json"
+coverAlt: "Animated illustration of two Will Bank characters on yellow chairs, checking their phones in front of a house"
 hideCover: true
 order: 2
 tags: ["Motion", "Lottie", "Design System"]
@@ -19,27 +19,23 @@ import CreditsBlock from '@/components/case/CreditsBlock.astro';
 import InlineSvg from '@/components/case/InlineSvg.astro';
 import LottieGrid from '@/components/case/LottieGrid.astro';
 import PrincipleGrid from '@/components/case/PrincipleGrid.astro';
-import HandoffCard from '@/components/case/HandoffCard.astro';
-
-<LottieGrid size="hero" stage items={[
-  { src: "/assets/will-bank/motion/hero/referral.json", label: "Referral", alt: "Animated hero illustration: two friends on yellow chairs sharing something on their phones" },
-  { src: "/assets/will-bank/motion/hero/investments.json", label: "Investments", alt: "Animated hero illustration: a woman crouching between stacks of coins, making a peace sign" },
-  { src: "/assets/will-bank/motion/hero/personal-loan.json", label: "Personal loan", alt: "Animated hero illustration: a wheelchair user checking her phone in front of a car" }
-]} />
 
 ## Context
 
 I joined Will Bank as a Visual Designer focused on Motion Design, paired with illustrator **Jaime Maia**, the two of us brought in to raise the level of craft across the app. Together we ran the research and shaped the concept for a new illustration style. From there our paths split: Jaime led the drawing, and I owned everything that moves. I animated the library for the product and wrote the **Product Motion Design guide** that the design team used to ship it.
 
-{/* ASSUMPTION: the guide was written by Camila alone, for Design Ops, in June 2022 (date and "Design OPs" come from the guide's cover). Confirm. */}
-
 ## The problem
 
-The illustration library had grown fast alongside the product, piece by piece, without anyone asking what it should look like as a whole. When we mapped pains with the product team, one came up again and again.
+The illustration library had grown fast alongside the product, piece by piece, without anyone asking what it should look like as a whole. When we mapped pains with the product team, the same complaint came back in different words:
 
-<div class="case-media case-media--small">
-  <img src="/assets/will-bank/diagnosis-board.png" alt="Sticky notes from the diagnostic session, in Portuguese, naming pains like the lack of a Will-specific art direction and the lack of diversity in illustrations" />
-</div>
+<ul class="case-notes" aria-label="Pains raised by the product team, translated from the session's sticky notes">
+  <li>“No art direction made for the Will brand.”</li>
+  <li>“The illustrations and motion don't match our clients.”</li>
+  <li>“Generic: nothing sets us apart in the market.”</li>
+  <li>“Illustrations without our users' faces.”</li>
+  <li>“Missing illustrations for different audiences.”</li>
+  <li>“They don't show a Brazilian context, let alone our client.”</li>
+</ul>
 
 <PullQuote>The lack of identity and diversity in our illustrations was one of the product team's main challenges.</PullQuote>
 
@@ -82,8 +78,6 @@ Every illustration falls into one of four categories: **scene**, **spot**, **her
 
 ## The Product Motion Design guide
 
-The guide is the core of my part of the project. It starts with the basics for a team that had never shipped Lottie (what a .json is, how Bodymovin exports it, what After Effects features it can't carry) and goes all the way to the rules for each kind of animation and the handoff to developers.
-
 <h3 class="case-subhead">Six principles</h3>
 
 The principles translate the brand's tone into movement. They answer the question every animation brief raised: how much is too much?
@@ -96,19 +90,6 @@ The principles translate the brand's tone into movement. They answer the questio
   { n: "05", title: "Fluid and light", desc: "Consistent with the circle: smooth and light, with no jolts, abrupt moves or rushed timing." },
   { n: "06", title: "Narrative", desc: "Motion supports the story on screen, in sync with everything around it, and can add charm where a flow is at its most bureaucratic." }
 ]} />
-
-<div class="case-split">
-  <figure>
-    <img src="/assets/will-bank/motion/guide/example-illustration.webp" alt="Loading example: a simple house illustration inside a light circle, drawn in line art" loading="lazy" />
-    <figcaption><strong>Motion in illustration</strong>rhythm and agility</figcaption>
-  </figure>
-  <figure>
-    <img src="/assets/will-bank/motion/guide/example-interface.webp" alt="Interface example: two curved arrows spinning inside a yellow circle" loading="lazy" />
-    <figcaption><strong>Motion in interface</strong>charm and dynamism</figcaption>
-  </figure>
-</div>
-
-{/* ASSUMPTION: these two examples (from principle 3.0 in the guide) are Camila's own work, not references. Confirm. */}
 
 <h3 class="case-subhead">Types of animation</h3>
 
@@ -127,8 +108,13 @@ The guide sorts every animation along three questions, so a designer can tell wh
 
 <h3 class="case-subhead">Hero animations</h3>
 
-Heroes carry Will's characters, so they get the most motion: small gestures, secondary movement in the background, and a loop that never draws attention to its seam. They sit at the top of a feature and say what it is about before any text does, like the three at the top of this page.
+Heroes carry Will's characters, so they get the most motion: small gestures, secondary movement in the background, and a loop that never draws attention to its seam. They sit at the top of a feature and say what it is about before any text does.
 
+<LottieGrid size="hero" stage items={[
+  { src: "/assets/will-bank/motion/hero/referral.json", label: "Referral", alt: "Animated hero illustration: two friends on yellow chairs sharing something on their phones" },
+  { src: "/assets/will-bank/motion/hero/investments.json", label: "Investments", alt: "Animated hero illustration: a woman crouching between stacks of coins, making a peace sign" },
+  { src: "/assets/will-bank/motion/hero/personal-loan.json", label: "Personal loan", alt: "Animated hero illustration: a wheelchair user checking her phone in front of a car" }
+]} />
 
 <h3 class="case-subhead">Spot animations</h3>
 
@@ -177,64 +163,9 @@ Loadings were where illustration and interface met most often, so they got their
   <li><span><strong>Move in, move out.</strong> The screen enters and leaves with a slide that depends on the model.</span></li>
 </ol>
 
-<h3 class="case-subhead">Illustrations made to move</h3>
+## Looking back
 
-This part of the guide was written for the illustration team. A drawing that looks finished can still be impossible to animate, so we agreed on how to hand files over before a single keyframe:
-
-<ol class="case-rules">
-  <li><span><strong>Pixel perfect</strong> artwork, at its final size.</span></li>
-  <li><span><strong>Organised, named layers.</strong></span></li>
-  <li><span><strong>Rounded joints and limb ends,</strong> even where another layer hides them, so a bending arm never shows a corner.</span></li>
-  <li><span><strong>As few points as possible</strong> in every shape.</span></li>
-  <li><span><strong>No gradients, masks, brush or grain textures, or bitmaps.</strong> Lottie can't carry them, and they break the flat style anyway.</span></li>
-</ol>
-
-<h3 class="case-subhead">Handoff</h3>
-
-Every animated screen in Figma got a motion note, so developers never had to guess. Illustrated animations shipped as Lottie .json files; interface motion shipped as specs to rebuild in code.
-
-<div class="case-handoff">
-  <HandoffCard
-    kind="Delivered as .json"
-    note="Name and type, trigger, cycle, a LottieFiles link and platform notes for iOS and Android."
-    subtitle="Loading Pix — .json"
-    rows={[
-      { label: "Trigger", value: "automatic" },
-      { label: "Cycle", value: "single" },
-      { label: "File", value: "LottieFiles link" },
-      { label: "How to use", value: "iOS · Android · Interactions" }
-    ]}
-  />
-  <HandoffCard
-    kind="Delivered as code"
-    note="Name and type, trigger, the animated element, and the specs: property, values, duration, easing curve and delay."
-    subtitle="Pre-loading transition — code"
-    rows={[
-      { label: "Trigger", value: "tap on “Confirm”" },
-      { label: "Element", value: "“Service loading” screen, move in" },
-      { label: "Position", value: "-180 → 180 | 400 → 400" },
-      { label: "Duration", value: "300ms" },
-      { label: "Easing", value: "cubic-bezier(0.92, 0, 0.47, 0.16)" }
-    ]}
-  />
-</div>
-
-## Outcome
-
-The new style shipped across onboarding, loading states, feature heroes and empty states, replacing a generic, imported visual language with one built around Will's own clients. On the motion side, the team went from one-off animation requests to a shared library and a single way to brief, build and hand off.
-
-{/* QUESTION: any numbers or feedback on the motion work (how many animations shipped, time saved in handoff, adoption of the guide)? This paragraph has none. */}
-
-<div class="case-gallery">
-  <img src="/assets/will-bank/app-referral.png" alt="Will Bank app referral screen using the new illustration style" />
-  <img src="/assets/will-bank/app-pocket.png" alt="Will Bank savings 'pocket' screen using the new illustration style" />
-</div>
-
-<div class="case-media">
-  <img src="/assets/will-bank/site-application.png" alt="Will Bank's website, headlined 'diversidade e inclusão: eu sei falar, mas também sei fazer', with three illustrated characters including a wheelchair user and a person with a prosthetic leg" />
-</div>
-
-*The same identity, carried all the way to the website.*
+The illustrations gave Will a face; motion gave it a way of behaving. Writing the guide turned what used to be one-off animation requests into a shared language, with principles to argue from, rules for the moments that repeat in every flow, and a library the team could keep growing after we left.
 
 ## Credits
 
