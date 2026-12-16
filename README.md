@@ -1,36 +1,27 @@
 # Camomille — Portfolio
 
-Astro single-page portfolio with case study routes. Built from the v8 mockup.
+Source for [camomille.design](https://camomille.design): a single-page portfolio with one route per case study.
 
 ## Tech
 
-- **[Astro 5](https://astro.build)** — static site, zero JS by default
-- **[MDX](https://mdxjs.com)** — case studies as `.mdx` content with typed frontmatter
-- **TypeScript** — for the client-side scripts and content schema
-- **CSS** — handcrafted with custom properties, no framework
-- **Lottie** ([bodymovin via CDN](https://cdnjs.com/libraries/bodymovin)) — for the CTA sparkle and any future motion
+- **[Astro 6](https://astro.build)**: static site, zero JS by default
+- **[MDX](https://mdxjs.com)** (`@astrojs/mdx`): case studies written as `.mdx` files with frontmatter
+- **TypeScript**: client script and the case study types
+- **CSS**: handcrafted with custom properties, no framework
+- **Lottie** ([bodymovin via CDN](https://cdnjs.com/libraries/bodymovin)): hero wordmark and CTA sparkle
 
-No build step beyond Astro itself. Hosting on **Vercel** or **Netlify** is one click each.
+## Run it locally
 
----
-
-## Get it running locally
+Needs Node 22 or newer.
 
 ```bash
-# Install dependencies
-npm install
-
-# Start dev server (default: http://localhost:4321)
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview the production build
-npm run preview
+npm ci            # install exactly what package-lock.json pins
+npm run dev       # dev server at http://localhost:4321
+npm run build     # production build into dist/
+npm run preview   # serve the production build
 ```
 
----
+`node_modules/`, `dist/` and `.astro/` are generated and ignored by git (see `.gitignore`).
 
 ## Project structure
 
@@ -38,162 +29,80 @@ npm run preview
 .
 ├── public/
 │   ├── favicon.svg
-│   └── assets/                       # Static images and Lottie JSONs (served as-is)
-│       ├── assinatura-final.svg      # Wordmark for the hero
-│       ├── brilho-novo.svg           # Star in the floating meta card
-│       ├── brilho2.json              # Lottie sparkle for the CTA
-│       └── ...
+│   └── assets/                 # Images, GIFs, Lottie JSONs and the résumé PDF (served as-is)
 ├── src/
-│   ├── components/                   # Reusable UI pieces
-│   │   ├── Header.astro              # Fixed header with checker + nav + indicator
-│   │   ├── Hero.astro                # Pink hero with wordmark + headline
-│   │   ├── MetaCard.astro            # Floating card bridging pink → white
-│   │   ├── WorkSection.astro         # Selected work — pulls from content collection
-│   │   ├── FeaturedProject.astro     # Big featured card
-│   │   ├── ProjectCard.astro         # Smaller numbered card
-│   │   ├── AboutTeaser.astro         # Bio block
-│   │   ├── CTA.astro                 # Sparkle + email + socials
-│   │   └── Footer.astro
-│   ├── content/
-│   │   ├── config.ts                 # Content collection schema
-│   │   └── work/                     # One MDX file per case study
-│   │       ├── rd-station.mdx
-│   │       ├── will-bank.mdx
-│   │       ├── unholy-women.mdx
-│   │       └── next-case.mdx
-│   ├── layouts/
-│   │   └── BaseLayout.astro          # HTML shell + global CSS + scripts
+│   ├── components/
+│   │   ├── Header.astro        # Fixed header with checker, nav and scroll-spy indicator
+│   │   ├── Hero.astro          # Pink hero with the Lottie wordmark and headline
+│   │   ├── MetaCard.astro      # Floating card bridging pink → white
+│   │   ├── WorkSection.astro   # "Selected Work" grid
+│   │   ├── ProjectCard.astro   # Numbered case card
+│   │   ├── FeaturedProject.astro # Large card layout (not used on the home right now)
+│   │   ├── AboutTeaser.astro   # About block
+│   │   ├── CTA.astro           # Sparkle, email and socials
+│   │   ├── Footer.astro
+│   │   └── case/               # Blocks used inside case MDX files
+│   │       ├── AttributeCard.astro
+│   │       ├── CaseLinks.astro
+│   │       ├── CreditsBlock.astro
+│   │       ├── InlineSvg.astro
+│   │       ├── ProcessSteps.astro
+│   │       ├── PullQuote.astro
+│   │       └── VideoEmbed.astro
+│   ├── content/work/           # One MDX file per case study
+│   ├── layouts/BaseLayout.astro # HTML shell, global CSS, Lottie and client script
 │   ├── pages/
-│   │   ├── index.astro               # Home (assembles all components)
-│   │   └── work/
-│   │       └── [...slug].astro       # Case study route — generates one page per MDX
-│   ├── scripts/
-│   │   └── client.ts                 # Header mode toggle, scroll-spy, reveals, Lottie
-│   └── styles/
-│       └── global.css                # Design tokens + all component styles
+│   │   ├── index.astro         # Home
+│   │   └── work/[...slug].astro # One page per published case
+│   ├── scripts/client.ts       # Header mode, scroll-spy, reveals, Lottie mounting
+│   ├── styles/global.css       # Design tokens and component styles
+│   └── utils/work.ts           # Loads the case MDX files, filters drafts, sorts by order
 ├── astro.config.mjs
 ├── tsconfig.json
-├── package.json
-└── README.md
+└── package.json
 ```
 
----
+## Case studies
 
-## Adding or editing a case study
-
-Each case is a single MDX file in `src/content/work/`.
+Each case is one MDX file in `src/content/work/`. `src/utils/work.ts` loads every file with `import.meta.glob`, skips the ones with `draft: true`, and sorts the rest by `order`. The file name becomes the URL: `will-bank.mdx` → `/work/will-bank`.
 
 ```md
 ---
-title: "Will Bank — Loading System"
+title: "Brazilian Identity — Illustration & Motion System"
 role: "Product Designer"
 company: "Will Bank"
 year: 2022
-discipline: "Interface"           # Shown as the tag
+discipline: "Illustration System"   # shown as the card tag
 summary: "One-line tl;dr."
-cover: "/assets/cases/will.jpg"   # Optional — falls back to coverClass
-coverClass: "cover-will"          # CSS placeholder while no image
-featured: false
-order: 2                          # Lower = appears earlier
-draft: false                      # Set true to hide
-tags: ["Interface", "Motion"]
+cover: "/assets/ilustra_will.gif"   # optional; falls back to coverClass
+coverAlt: "Describe the cover image"
+coverClass: "cover-will"            # optional CSS placeholder when there is no cover
+hideCover: false                    # true hides the cover on the case page
+order: 1                            # lower appears first
+draft: false                        # true hides the case from the site
+tags: ["Illustration", "Motion"]
 ---
 
 ## Challenge
-Body of the case in markdown / MDX.
+Body of the case in Markdown / MDX. Components from `src/components/case/` can be imported here.
 ```
 
-The page at `/work/<slug>` is generated automatically from the filename (`will-bank.mdx` → `/work/will-bank`).
+The fields are typed in the `WorkItem` interface in `src/utils/work.ts`.
 
-**To replace a CSS placeholder cover with a real image:**
-1. Drop the file in `public/assets/cases/<your-name>.jpg`
-2. Set `cover: "/assets/cases/<your-name>.jpg"` in the frontmatter
-3. Remove the `coverClass` line (or leave it as a fallback)
-
-**To add a new case:**
-1. Create a new `.mdx` file in `src/content/work/`
-2. Set `featured: true` if it should be the big card at the top
-3. Set `order` to control the sort
-
-**To delete a case:** delete the `.mdx` file.
-
----
-
-## Adding the avatar illustration
-
-The about teaser currently shows a placeholder. To replace with the illustration:
-
-1. Drop your PNG at `public/assets/avatar.png`
-2. Open `src/components/AboutTeaser.astro`
-3. Replace the `<span>...</span>` with `<img src="/assets/avatar.png" alt="Camila Santos" />`
-
----
+- **Add a case:** create a new `.mdx` file in `src/content/work/` and set its `order`.
+- **Hide a case:** set `draft: true`.
+- **Remove a case:** delete its `.mdx` file.
 
 ## Editing copy
 
-- **Hero headline / wordmark** → `src/components/Hero.astro`
-- **Meta card content** (Currently / Focus / tagline) → `src/components/MetaCard.astro` (props or defaults)
-- **About bio** → `src/components/AboutTeaser.astro`
-- **CTA email + socials** → `src/components/CTA.astro` (props with defaults)
-- **Nav links** → `src/components/Header.astro`
+- Hero headline → `src/components/Hero.astro`
+- Meta card (Currently / Focus / tagline) → `src/components/MetaCard.astro`
+- About text → `src/components/AboutTeaser.astro`
+- CTA email and socials → `src/components/CTA.astro` (social URLs are passed in `src/pages/index.astro`)
+- Nav links → `src/components/Header.astro`
 
-Anything visual lives in `src/styles/global.css` (design tokens at the top).
-
----
-
-## Replacing the CSS placeholder covers with real assets
-
-The four cover styles (`cover-rd`, `cover-will`, `cover-unholy`, `cover-placeholder`) are in `src/styles/global.css`. They're CSS-only stand-ins so the layout looks right before you upload real images. When you set a `cover:` URL on a case, the real image takes over and the CSS placeholder is ignored.
-
----
+Anything visual lives in `src/styles/global.css`, with the design tokens at the top.
 
 ## Deploy
 
-### Vercel (recommended)
-
-1. Push this folder to a Git repo (GitHub, GitLab, Bitbucket)
-2. Go to [vercel.com](https://vercel.com), import the repo
-3. Vercel auto-detects Astro — no config needed
-4. Add your custom domain in the Vercel dashboard (Settings → Domains)
-
-### Netlify
-
-1. Push to Git
-2. New site from Git on [netlify.com](https://netlify.com)
-3. Build command: `npm run build`, publish directory: `dist`
-
-### Custom domain (e.g. `camomille.design`)
-
-After buying the domain (Porkbun, Namecheap, Cloudflare Registrar):
-1. Add the domain in your hosting dashboard
-2. Update DNS at the registrar following the records the host gives you
-3. SSL is automatic on both Vercel and Netlify
-
----
-
-## What's done vs. what's still on you
-
-**Done in this scaffold:**
-- Full visual fidelity to mockup v8 (header, hero, meta card, work, about, CTA, footer)
-- Pink/white header transition with movable scroll-spy nav indicator
-- CSS placeholder covers for all 4 cases (so the layout never looks broken)
-- Content collection schema validates case frontmatter at build time
-- Case study route generates one page per MDX file
-- Reduced-motion respected throughout
-
-**For you to do:**
-- Drop `avatar.png` in `public/assets/` and uncomment the img in AboutTeaser
-- Replace placeholder cover styles with real cover images for each case
-- Fill in the body of each case study (`.mdx` files have a skeleton)
-- Update social URLs in `CTA.astro` (currently `#`)
-- Verify hero copy / meta tagline match your voice
-- Pick and configure the domain
-- Deploy
-
----
-
-## Notes
-
-- The site is mobile-responsive (breakpoints at 900px and 768px). Test on real devices before launching.
-- Lighthouse should score 95+ on a static deploy. Run `npm run build && npx lighthouse http://localhost:4321` after `npm run preview` to verify.
-- Accessibility: nav indicator and CSS placeholders use `aria-hidden`. All interactive elements are keyboard-accessible. Color contrast verified against WCAG AA.
+Any static host works. The build command is `npm run build` and the output folder is `dist/`.
