@@ -372,8 +372,6 @@ section.work {
   .project-grid-3 { grid-template-columns: 1fr; gap: 48px; }
 }
 .project { cursor: pointer; position: relative; display: block; text-decoration: none; color: inherit; }
-.project--soon { cursor: default; }
-.project--soon:hover .project-cover { transform: none; }
 .project-num {
   position: absolute;
   top: 14px; left: 14px;
@@ -409,20 +407,6 @@ section.work {
 .project-cover::after {
   display: none;
 }
-.project:hover .project-cover::after { opacity: 0; transform: translateY(0); }
-  color: white;
-  font-size: 10px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 300ms ease, transform 300ms ease;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  pointer-events: none;
-  text-transform: uppercase;
-}
-.project:hover .project-cover::after { opacity: 1; transform: translateY(0); }
 
 /* CSS placeholder cover styles — replace with real images later */
 .cover-rd { background: linear-gradient(135deg, #FFEEE8 0%, #FFD4C4 100%); }

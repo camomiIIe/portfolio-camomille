@@ -24,17 +24,5 @@ const allWork = [...work].sort((a, b) => a.order - b.order);
     {allWork.map((project, i) => (
       <ProjectCard project={project} number={String(i + 1).padStart(2, '0')} />
     ))}
-    <div class="project project--soon reveal">
-      <div class="project-cover cover-placeholder">
-        <div class="ph-text">
-          <strong>More case studies</strong>
-          coming soon
-        </div>
-      </div>
-      <div class="project-meta">
-        <span class="project-title">Work in progress</span>
-        <span class="project-tag">2026</span>
-      </div>
-    </div>
   </div>
 </section>
